@@ -1,0 +1,42 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: demo-go-color-app
+  namespace: devops-ci-demo
+  labels:
+    app: demo-go-color-app
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: demo-go-color-app
+  template:
+    metadata:
+      labels:
+        app: demo-go-color-app
+    spec:
+      containers:
+        - name: demo-go-color-app
+          image: image-registry.openshift-image-registry.svc:5000/devops-ci-demo/demo-go-color-app:latest
+          imagePullPolicy: Always
+          ports:
+            - name: http
+              containerPort: 8080
+              protocol: TCP
+          env:
+            - name: PAGE_COLOR
+              value: "#1E90FF"
+            - name: APP_VERSION
+              value: "v1-blue"
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: 8080
+            initialDelaySeconds: 3
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: 8080
+            initialDelaySeconds: 10
+            periodSeconds: 20

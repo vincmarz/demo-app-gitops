@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: demo-go-color-app
+  namespace: devops-ci-demo
+  labels:
+    app: demo-go-color-app
+spec:
+  selector:
+    app: demo-go-color-app
+  ports:
+    - name: http
+      port: 8080
+      targetPort: 8080
+      protocol: TCP

@@ -25,9 +25,9 @@ spec:
               protocol: TCP
           env:
             - name: PAGE_COLOR
-              value: "#1E90FF"
+              value: "#28A745"
             - name: APP_VERSION
-              value: "v1-blue"
+              value: "v2-green"
           readinessProbe:
             httpGet:
               path: /healthz

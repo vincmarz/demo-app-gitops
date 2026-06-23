@@ -6,7 +6,7 @@ metadata:
   labels:
     app: demo-go-color-app
 spec:
-  replicas: 1
+  replicas: 2
   selector:
     matchLabels:
       app: demo-go-color-app

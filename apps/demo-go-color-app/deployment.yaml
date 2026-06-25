@@ -26,7 +26,7 @@ spec:
           env:
             - name: PAGE_COLOR
               valueFrom:
-                configMapKyRef:
+                configMapKeyRef:
                   name: demo-go-color-app-config
                   key: PAGE_COLOR
             - name: APP_VERSION

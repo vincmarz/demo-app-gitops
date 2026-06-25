@@ -25,9 +25,15 @@ spec:
               protocol: TCP
           env:
             - name: PAGE_COLOR
-              value: "#28A745"
+              valueFrom:
+                configMapKyRef:
+                  name: demo-go-color-app-config
+                  key: PAGE_COLOR
             - name: APP_VERSION
-              value: "v2-green"
+              valueFrom:
+                configMapKeyRef:
+                  name: demo-go-color-app-config
+                  key: APP_VERSION
           readinessProbe:
             httpGet:
               path: /healthz

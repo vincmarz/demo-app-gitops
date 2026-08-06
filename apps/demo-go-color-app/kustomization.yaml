@@ -6,3 +6,8 @@ resources:
   - deployment.yaml
   - service.yaml
   - route.yaml
+
+images:
+  - name: image-registry.openshift-image-registry.svc:5000/devops-ci-demo/demo-go-color-app
+    newName: image-registry.openshift-image-registry.svc:5000/devops-ci-demo/demo-go-color-app
+    digest: sha256:52c55eca35979639f3f607cb5e8ed9d0bbe3179e735f808f8134cbaf08a44828

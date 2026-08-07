@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
         - name: demo-go-quote-app
-          image: demo-go-quote-app
+          image: image-registry.openshift-image-registry.svc:5000/devops-ci-demo/demo-go-quote-app
           ports:
             - containerPort: 8080
           envFrom:

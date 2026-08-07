@@ -1,11 +1,13 @@
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
+
 resources:
   - configmap.yaml
   - deployment.yaml
   - service.yaml
   - route.yaml
+
 images:
-  - name: demo-go-quote-app
+  - name: image-registry.openshift-image-registry.svc:5000/devops-ci-demo/demo-go-quote-app
     newName: image-registry.openshift-image-registry.svc:5000/devops-ci-demo/demo-go-quote-app
-    newTag: latest
+    digest: sha256:9efcf2134d1af83d4525a7caa080d62ef2e903b62fba073423b54a00b5c37a8f

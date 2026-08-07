@@ -1,0 +1,43 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: demo-go-quote-app
+  labels:
+    app: demo-go-quote-app
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: demo-go-quote-app
+  template:
+    metadata:
+      labels:
+        app: demo-go-quote-app
+    spec:
+      containers:
+        - name: demo-go-quote-app
+          image: demo-go-quote-app
+          ports:
+            - containerPort: 8080
+          envFrom:
+            - configMapRef:
+                name: demo-go-quote-app-config
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: 8080
+            initialDelaySeconds: 3
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: 8080
+            initialDelaySeconds: 5
+            periodSeconds: 20
+          resources:
+            requests:
+              cpu: 10m
+              memory: 32Mi
+            limits:
+              cpu: 100m
+              memory: 128Mi
